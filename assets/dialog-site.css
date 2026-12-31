@@ -454,6 +454,10 @@ h3 {
   gap: 18px;
 }
 
+.screenshot-slots:not(:last-child) {
+  margin-bottom: 34px;
+}
+
 .screenshot-slot {
   margin: 0;
   padding: 10px;
@@ -470,6 +474,7 @@ h3 {
 
 .screenshot-slot img {
   width: 100%;
+  height: auto;
   aspect-ratio: 440 / 956;
   border: 1px solid rgba(242, 239, 233, 0.08);
   border-radius: 8px;
@@ -478,13 +483,7 @@ h3 {
 }
 
 .screenshot-slot figcaption {
-  min-height: 82px;
   padding: 0 4px 4px;
-}
-
-.screenshot-slot strong {
-  display: block;
-  color: var(--text);
 }
 
 .screenshot-slot span {
@@ -673,7 +672,6 @@ h3 {
   .feature-grid,
   .privacy-grid,
   .phone-row,
-  .screenshot-slots,
   .support-panel,
   .support-actions {
     grid-template-columns: 1fr;
@@ -702,6 +700,19 @@ h3 {
 
   .app-visual {
     min-height: 340px;
+  }
+
+  /* Swipe through screenshots instead of stacking ~10 screens of images. */
+  .screenshot-slots {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 12px;
+  }
+
+  .screenshot-slot {
+    flex: 0 0 min(72%, 300px);
+    scroll-snap-align: start;
   }
 }
 
